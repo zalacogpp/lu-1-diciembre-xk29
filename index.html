@@ -18,26 +18,26 @@
 html,body{height:100%;overflow:hidden;cursor:pointer;-webkit-text-size-adjust:100%;color:#eaf6ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 body{background:radial-gradient(ellipse at 50% 40%,#2a1752 0,#120a2e 55%,#07041a 100%)}
 canvas{position:fixed;inset:0;width:100%;height:100%}
-.v{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s}
+.v{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1s}
 .v.on{opacity:1;pointer-events:auto}
 #v0{padding-top:130px}
-.ttl{font-size:clamp(22px,6vw,30px);letter-spacing:.35em;font-weight:600;text-indent:.35em}
+.ttl{font-size:clamp(19px,5vw,26px);letter-spacing:.35em;font-weight:600;text-indent:.35em}
 .sub{margin-top:14px;font-size:12px;letter-spacing:.3em;opacity:.55;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.2}}
 #hint{position:fixed;bottom:9vh;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;opacity:0;transition:opacity 1.5s;pointer-events:none}
 #hint.on{opacity:.55;animation:pulse 2.4s ease-in-out infinite}
-#msg{max-width:480px;text-align:left;font-size:clamp(16px,4.6vw,19px);line-height:1.6;white-space:pre-wrap;min-height:60vh;display:flex;align-items:center}
+#msg{max-width:480px;text-align:left;font-size:clamp(15px,4.1vw,17.5px);line-height:1.6;white-space:pre-wrap;min-height:60vh;display:flex;align-items:center}
 #msg{text-shadow:0 0 8px #07041a,0 0 18px #07041a}
-.btn{margin-top:26px;padding:13px 30px;border-radius:999px;border:1px solid #7be9ff88;background:#0e1b3a99;color:#eaf6ff;font-size:16px;letter-spacing:.08em;cursor:pointer;opacity:0;transition:opacity 1s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.btn{margin-top:26px;padding:11px 26px;border-radius:999px;border:1px solid #7be9ff88;background:#0e1b3a99;color:#eaf6ff;font-size:15px;letter-spacing:.08em;cursor:pointer;opacity:0;transition:opacity 1s;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .btn.on{opacity:1}
-.small{max-width:420px;font-size:15px;opacity:.7;line-height:1.5}
-.q{margin:22px 0 34px;font-size:clamp(34px,10vw,56px);line-height:1.1;font-weight:700;text-shadow:0 0 24px #7be9ff88}
+.small{max-width:420px;font-size:14px;opacity:.7;line-height:1.5}
+.q{margin:18px 0 28px;font-size:clamp(28px,8.3vw,46px);line-height:1.1;font-weight:700;text-shadow:0 0 24px #7be9ff88}
 .row{display:flex;gap:22px;align-items:center;justify-content:center;min-height:80px}
-#si,#no{font-size:20px;font-weight:600;padding:14px 34px;border-radius:14px;border:0;cursor:pointer;transition:transform .25s}
+#si,#no{font-size:17px;font-weight:600;padding:12px 28px;border-radius:14px;border:0;cursor:pointer;transition:transform .25s}
 #si{background:linear-gradient(135deg,#27d9f5,#ff4d6d);color:#fff;transform-origin:center;box-shadow:0 0 22px #ff4d6d77}
 #no{background:#2b2550;color:#cfd6ff;transform-origin:top left;transition:left .25s,top .25s,transform .25s}
-#cap{margin-top:30px;min-height:56px;max-width:340px;font-size:16px;opacity:.85;font-style:italic}
-#cap.loud{font-size:28px;font-weight:800;font-style:normal;color:#ff5d73;opacity:1;animation:shake .1s infinite}
+#cap{margin-top:26px;min-height:50px;max-width:330px;font-size:15px;opacity:.85;font-style:italic}
+#cap.loud{font-size:24px;font-weight:800;font-style:normal;color:#ff5d73;opacity:1;animation:shake .1s infinite}
 @keyframes shake{25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}}
 #si.auto{outline:3px solid #fff;outline-offset:7px;animation:glow .5s ease-in-out infinite}
 @keyframes glow{50%{filter:brightness(1.5);box-shadow:0 0 50px #27e6ffcc}}
@@ -66,7 +66,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 const BLIP_HZ=420; // tono base del sonido de escritura (más alto = más agudo)
-const SONG=""; // ponytail: pon aquí la ruta del mp3 (o un data:audio/...) y suena al primer toque
+const SONG="home.mp3"; // ponytail: pon aquí la ruta del mp3 (o un data:audio/...) y suena al primer toque
 const TEXT=`Hola, Lu.
 
 Supongo que ya se me ha escapado la sorpresa del calendario de adviento, pero te lo voy a explicar todo igualmente:
@@ -85,8 +85,8 @@ function inH(u,v){const c=Math.floor((u+1.15)/2.3*9),r=Math.floor((1.02-v)/2.04*
 function build(){
   const D=Math.min(devicePixelRatio||1,2);
   W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
-  R=Math.min(W*.4,H*.4);CX=W/2;CY=H/2;
-  const fs=Math.max(8,R/20),sy=fs*1.45;words=[];
+  R=Math.min(W*.34,H*.34);CX=W/2;CY=H/2;
+  const fs=Math.max(7,R/20),sy=fs*1.45;words=[];
   x.font=`${fs}px system-ui,sans-serif`;
   for(let v=1.06;v>-1.06;v-=sy/R){
     const runs=[];let a=null;
@@ -119,7 +119,7 @@ function frame(now){
   for(const f of flakes){f.y+=f.v;f.x+=Math.sin(now/2000+f.r)*.15;if(f.y>H)f.y=-4;x.globalAlpha=.35*bgA;x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()}
   const hh=hue(now,0);
   if(stage<2){ // corazón cian cerrado, latiendo; al tocar se abre
-    const o=stage?clamp((now-openT)/900):0,s=6*(1+.06*Math.sin(now/350))*(1+o*1.5);
+    const o=stage?clamp((now-openT)/900):0,s=5*(1+.06*Math.sin(now/350))*(1+o*1.5);
     x.globalAlpha=1-o;x.shadowColor="#27e6ff";x.shadowBlur=26;x.fillStyle="#27e6ff";soul(s);x.shadowBlur=0;
   }
   if(stage>=1){
@@ -155,7 +155,7 @@ function initAudio(){ // iOS exige crearlo dentro de un toque
 function openHeart(){
   initAudio();
   stage=1;openT=performance.now();show("");
-  if(SONG){audio=new Audio(SONG);audio.loop=true;audio.volume=.6;audio.play().catch(()=>{})}
+  if(SONG){audio=new Audio(SONG);audio.loop=true;audio.volume=.5;audio.play().catch(()=>{})}
   setTimeout(()=>{stage=2;$("hint").classList.add("on")},5200);
 }
 let typing=null,full="",pos=0;
