@@ -152,10 +152,24 @@ function initAudio(){ // iOS exige crearlo dentro de un toque
   if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}
   if(ac&&ac.state!=="running")ac.resume();
 }
+// canción: pasa por un GainNode porque iOS ignora audio.volume (así el fundido también funciona en iPhone)
+let gain;
+function startSong(){
+  audio=new Audio(SONG);audio.loop=true;
+  try{if(ac){gain=ac.createGain();gain.gain.value=.5;ac.createMediaElementSource(audio).connect(gain);gain.connect(ac.destination)}}catch(e){gain=null}
+  if(!gain)audio.volume=.5;
+  audio.play().catch(()=>{});
+}
+function fadeOut(sec){ // fundido de salida y parada de la canción
+  if(!audio)return;
+  if(gain){const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+sec)}
+  else{const v0=audio.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/(sec*1000));audio.volume=v0*(1-k);if(k<1)requestAnimationFrame(f)})()}
+  setTimeout(()=>audio.pause(),sec*1000+150);
+}
 function openHeart(){
   initAudio();
   stage=1;openT=performance.now();show("");
-  if(SONG){audio=new Audio(SONG);audio.loop=true;audio.volume=.5;audio.play().catch(()=>{})}
+  if(SONG)startSong();
   setTimeout(()=>{stage=2;$("hint").classList.add("on")},5200);
 }
 let typing=null,full="",pos=0;
@@ -176,7 +190,7 @@ function go(e){
   if(stage===0)openHeart();else if(stage===2)message();else if(stage===3&&!(e.target.closest&&e.target.closest("button")))skip();
 }
 addEventListener("pointerup",go);addEventListener("click",go);
-$("next").onclick=()=>{stage=4;show("v4");$("cap").textContent=""};
+$("next").onclick=()=>{stage=4;show("v4");$("cap").textContent="";fadeOut(2.5)};
 
 // ---- el botón NO: imposible de pulsar ----
 const no=$("no"),si=$("si"),cap=$("cap");
