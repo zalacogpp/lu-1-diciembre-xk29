@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[1]={"tag":"DÍA 1","foto":"dia01.jpg","ar":"600/733","texto":"Para empezar bien el calendario! Así tienes más, que las otras son muuuy poquitas\n(Las flores no son reales, son un ejemplo, obviamente)"};
