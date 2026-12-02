@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[3]={"tag":"DÍA 3 · BONO","texto":"","bono":{"titulo":"COCINAMOS JUNTOS","lineas":["Vale para una comida o una cena cocinada entre los dos.","El plato lo decides tú!","(Pones las condiciones que quieras)"],"boton":"CANJEAR","tras":""}};

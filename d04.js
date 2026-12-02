@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[4]={"tag":"DÍA 4","texto":"Para que pintemos algo juntos! Ya vamos viendo jiji","cosas":[{"n":"Lienzo","img":"dia04_lienzo.jpg"},{"n":"Sobre de Pokémon (foto orientativa)","img":"dia04_pokemon.jpg"}]};

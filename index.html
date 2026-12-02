@@ -165,7 +165,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 
 <div class="v" id="v5"><h1 class="q" style="margin:0 0 14px">¡Lo sabía!!</h1><p class="small">¡Luego te veo, cielo!</p></div>
 
-<script src="dias.js"></script>
+<script>(function(){var q=new URLSearchParams(location.search).get("hoy"),h=q!==null?+q:Math.max(0,Math.min(24,Math.floor((Date.now()-new Date(2026,11,1))/864e5)+1));for(var n=1;n<=h;n++)document.write('<script src="d'+(n<10?"0":"")+n+'.js"><\/script>')})()</script>
 <script>
 const BLIP_HZ=420; // tono base del sonido de escritura (más alto = más agudo)
 const SONG="memory.mp3"; // ponytail: pon aquí la ruta del mp3 (o un data:audio/...) y suena al primer toque
