@@ -118,6 +118,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .pair.two .tk ul{font-size:12.5px}
 
 .pair.two .stamp{right:6px;bottom:58px;font-size:12px}
+.pol{position:relative}
+.pol #dcov{position:absolute;inset:auto;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 30px);display:none;z-index:2;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 
 <div class="v" id="vd">
   <p class="tag" id="dtag"></p>
-  <div class="pol" id="pol"><img id="dimg" alt=""><canvas id="dpix" width="21" height="24"></canvas></div>
+  <div class="pol" id="pol"><img id="dimg" alt=""><canvas id="dpix" width="21" height="24"></canvas><canvas id="dcov" width="12" height="16"></canvas></div>
   <div id="items"></div>
   <div class="pair" id="pair"><div class="tk" id="tk"></div><div id="cosas"></div></div>
   <p id="dtx"></p>
@@ -395,9 +397,22 @@ function dayCard(n){ // tarjeta del día: ramo/foto, regalos "cuando…" o bono,
     if(d.pix){im.style.display="none";cv.style.display="block";drawPix(cv,d.pix,d.pal)}
     else{cv.style.display="none";im.style.display="block";im.src=d.foto;im.style.aspectRatio=d.ar||"4/3"}
   }
-  const tx=d.texto||"";$("dtx").textContent="";$("dback").classList.remove("on");dayFull=tx;show("vd");
+  const tx=d.texto||"",cov=$("dcov");cov.style.display="none";
+  if(d.reveal&&!d.pix&&!d.items&&!d.bono){ // regalo tapado con mosaico: se destapa al terminar el texto
+    const cw=12,ch=Math.max(8,Math.round(12*(+d.ar.split("/")[1])/(+d.ar.split("/")[0]))),P=["#e9dcc6","#f3c1d3","#bfe0c8","#8a6a58","#b9a6e0"];
+    cov.width=cw;cov.height=ch;const g=cov.getContext("2d");g.globalCompositeOperation="source-over";
+    for(let i=0;i<cw;i++)for(let j=0;j<ch;j++){const q=(Math.sin(i*1.3+j*.7)+Math.sin(j*1.1-i*.4+2)+Math.sin((i+j)*.5+4)+3)/6;g.fillStyle=P[Math.min(4,Math.floor(q*5))];g.fillRect(i,j,1,1)}
+    cov.style.display="block";
+    setTimeout(()=>{
+      const cells=[];for(let i=0;i<cw;i++)for(let j=0;j<ch;j++)cells.push([i,j]);
+      cells.sort(()=>Math.random()-.5);SFX.open();
+      const step=Math.ceil(cells.length/30);let k=0;
+      const t=setInterval(()=>{for(let m=0;m<step&&k<cells.length;m++,k++)g.clearRect(cells[k][0],cells[k][1],1,1);if(k>=cells.length){clearInterval(t);cov.style.display="none"}},40);
+    },900+tx.length*38+600);
+  }
+  $("dtx").textContent="";$("dback").classList.remove("on");dayFull=tx;show("vd");
   setTimeout(()=>{if(tx)type($("dtx"),tx,BLIP_HZ,38)},900);
-  setTimeout(()=>$("dback").classList.add("on"),900+tx.length*38+400);
+  setTimeout(()=>$("dback").classList.add("on"),900+tx.length*38+(d.reveal?2200:400));
 }
 function closeCard(){
   SFX.back();clearTimeout(capT);dayFull="";$("zoom").innerHTML="";if(curBtn)curBtn.style.visibility="";

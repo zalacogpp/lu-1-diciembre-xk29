@@ -1,1 +1,2 @@
 (window.DIAS=window.DIAS||{})[1]={"tag":"DÍA 1","foto":"dia01.jpg","ar":"600/733","texto":"Para empezar bien el calendario! Así tienes más, que las otras son muuuy poquitas\n(Las flores no son reales, son un ejemplo, obviamente)"};
+(window.DIAS=window.DIAS||{})[2]={"tag":"DÍA 2","foto":"dia02.jpg","ar":"4/3","texto":"¡Hama de Glaceon!\nPara que lo cuelgues en un corcho, o lo lleves donde quieras :)","reveal":true};
