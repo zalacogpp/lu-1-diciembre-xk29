@@ -1,1 +1,1 @@
-(window.DIAS=window.DIAS||{})[7]={"tag":"DÍA 7","texto":"","cosas":[{"n":"Credencial de Raccoon City"}]};
+(window.DIAS=window.DIAS||{})[7]={"tag":"DÍA 7 · BONO","texto":"","cosas":[{"n":"Credencial de Raccoon City"}],"bono":{"titulo":"MARATÓN DE RESIDENT EVIL 7","lineas":["Vale para un maratón de Resident Evil 7, con chuches incluidas!","Luces apagadas y sustos garantizados."],"boton":"CANJEAR","tras":""}};
