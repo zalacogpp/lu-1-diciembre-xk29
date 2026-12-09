@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[9]={"tag":"DÍA 9 · BONO","texto":"","bono":{"titulo":"CINE EN CASA","lineas":["Vale para ver una película o hacer un maratón de lo que quieras!","Las eliges tú."],"boton":"CANJEAR","tras":""},"cosas":[{"n":"Pin de Tanjiro","img":"dia11_pin.jpg"}]};
