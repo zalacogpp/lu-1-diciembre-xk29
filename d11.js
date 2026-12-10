@@ -1,1 +1,1 @@
-(window.DIAS=window.DIAS||{})[11]={"tag":"DÍA 11","texto":"","cosas":[{"n":"PDF «100 cosas que me gustan de ti»"}]};
+(window.DIAS=window.DIAS||{})[11]={"tag":"DÍA 11 · BONO","texto":"","bono":{"titulo":"100 COSAS QUE ME GUSTAN DE TI","lineas":["Te llegará por WhatsApp a las 18:00."],"boton":"¡YA ESTÁ!","hasta":"2026-12-11T18:00:00","sello":"LISTO","tras":"Mira tu WhatsApp ♥"}};

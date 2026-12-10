@@ -1,1 +1,1 @@
-(window.DIAS=window.DIAS||{})[10]={"tag":"DÍA 10","texto":"","cosas":[{"n":"Pin de los zorros"}]};
+(window.DIAS=window.DIAS||{})[10]={"tag":"DÍA 10","texto":"","cosas":[{"n":"Pin de los zorros","img":"dia10_zorros.jpg"}]};

@@ -120,6 +120,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .pair.two .stamp{right:6px;bottom:58px;font-size:12px}
 .pol{position:relative}
 .pol #dcov{position:absolute;inset:auto;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 30px);display:none;z-index:2;image-rendering:pixelated}
+.tk .btn:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -372,14 +373,23 @@ function buildItems(d,box){ // regalos "cuando…": cada uno enseña su frase (y
     box.appendChild(b);
   });
 }
-function buildBono(n,d,tk){ // bono: ticket con botón CANJEAR y sello (se recuerda en este móvil)
+function buildBono(n,d,tk){clearInterval(window.bonoIv); // bono: ticket con botón CANJEAR y sello (se recuerda en este móvil)
   const k="bono"+n;let done=false;try{done=!!localStorage.getItem(k)}catch(e){}
-  tk.innerHTML=`<h2>BONO</h2><div class="big">${d.bono.titulo}</div><ul>${d.bono.lineas.map(l=>"<li>"+l+"</li>").join("")}</ul><div class="perf"></div><button class="btn on" id="canjear">${d.bono.boton||"CANJEAR"}</button><div class="stamp${done?" on":""}" id="stamp">CANJEADO</div>`;
+  tk.innerHTML=`<h2>BONO</h2><div class="big">${d.bono.titulo}</div><ul>${d.bono.lineas.map(l=>"<li>"+l+"</li>").join("")}</ul><div class="perf"></div><button class="btn on" id="canjear">${d.bono.boton||"CANJEAR"}</button><div class="stamp${done?" on":""}" id="stamp">${d.bono.sello||"CANJEADO"}</div>`;
   $("canjear").onclick=()=>{
     const s=$("stamp");if(s.classList.contains("on"))return;
     s.classList.add("on");SFX.thump();try{localStorage.setItem(k,"1")}catch(e){}
     setTimeout(()=>say2(d.bono.tras||""),500);
   };
+  const hasta=d.bono.hasta?new Date(d.bono.hasta).getTime():0,bt=$("canjear"); // desbloqueo a una hora, con cuenta atrás
+  if(hasta&&Date.now()<hasta){
+    bt.disabled=true;
+    const p=v=>String(v).padStart(2,"0");
+    const tick=()=>{const sg=Math.max(0,Math.round((hasta-Date.now())/1000));
+      if(sg<=0){clearInterval(window.bonoIv);bt.disabled=false;bt.textContent=d.bono.boton||"CANJEAR";SFX.open();return}
+      bt.textContent="Se abre en "+p(Math.floor(sg/3600))+":"+p(Math.floor(sg%3600/60))+":"+p(sg%60)};
+    tick();window.bonoIv=setInterval(tick,1000);
+  }
 }
 function dayCard(n){ // tarjeta del día: ramo/foto, regalos "cuando…" o bono, y tu texto
   const d=DIAS[n];duck(.32);
@@ -415,7 +425,7 @@ function dayCard(n){ // tarjeta del día: ramo/foto, regalos "cuando…" o bono,
   setTimeout(()=>$("dback").classList.add("on"),900+tx.length*38+(d.reveal?2200:400));
 }
 function closeCard(){
-  SFX.back();clearTimeout(capT);dayFull="";$("zoom").innerHTML="";if(curBtn)curBtn.style.visibility="";
+  SFX.back();clearInterval(window.bonoIv);clearTimeout(capT);dayFull="";$("zoom").innerHTML="";if(curBtn)curBtn.style.visibility="";
   $("v0").classList.remove("away");show("v0");calBusy=false;duck(.5);
 }
 $("back").onclick=closeCard;$("dback").onclick=closeCard;
