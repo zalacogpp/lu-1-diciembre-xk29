@@ -1,1 +1,1 @@
-(window.DIAS=window.DIAS||{})[12]={"tag":"DÍA 12","texto":"Espero que este te haga mucha ilusión :)","cosas":[{"n":"Libro de Five Nights at Freddy's","img":"dia12_libro.jpg"},{"n":"Marcapáginas dibujado"}]};
+(window.DIAS=window.DIAS||{})[12]={"tag":"DÍA 12","texto":"Espero que este te haga mucha ilusión :)\n¡Y viene con marcapáginas!","cosas":[{"n":"Libro de Five Nights at Freddy's","img":"dia12_libro.jpg"}]};
