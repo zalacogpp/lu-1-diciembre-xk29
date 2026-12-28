@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[15]={"tag":"DÍA 15 · BONO","texto":"","bono":{"titulo":"PICNIC","lineas":["Vale para una tarde haciendo un picnic con mantel y cestita (bueno, si la hubiere...)","Trae lo que quieras!"],"boton":"CANJEAR","tras":""},"cosas":[{"n":"","img":"dia15_kinder.jpg"}]};

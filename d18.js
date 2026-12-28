@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[18]={"tag":"DÍA 18 · BONO","texto":"","bono":{"titulo":"TARDE DE JUEGO DE TRONOS","lineas":["Vale para un maratón de la serie esta de los cojones...","A ver si nos la acabamos ya! (tengo muchas ganas, jiji)"],"boton":"CANJEAR","tras":""}};

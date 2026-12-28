@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[23]={"tag":"DÍA 23 · BONO","texto":"","bono":{"titulo":"PATINAR Y PLAN NAVIDEÑO","lineas":["Vale para un día patinando sobre hielo y cualquier otro plan navideño.","El día tiene temática entera de Navidad!!! jiji"],"boton":"CANJEAR","tras":""}};

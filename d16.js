@@ -1,0 +1,1 @@
+(window.DIAS=window.DIAS||{})[16]={"tag":"DÍA 16","texto":"TE QUIERO DE TODAS LAS FORMAS QUE MARVEL ME ENSEÑÓ\n(un poquito maricón, pero espero que te guste!)","foto":"dia16_marvel.jpg","ar":"600/584"};

@@ -121,6 +121,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .pol{position:relative}
 .pol #dcov{position:absolute;inset:auto;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 30px);display:none;z-index:2;image-rendering:pixelated}
 .tk .btn:disabled{opacity:.55;cursor:default}
+.pair.two{align-items:stretch}
+.pair.two #cosas{align-items:stretch}
+.pair.two .co{justify-content:center}
+.pair.two .co .im{aspect-ratio:auto;flex:1;min-height:0}
+#mapa{position:fixed;inset:0;z-index:30;background:#ece7d8}
+#mapa iframe{width:100%;height:100%;border:0;display:block}
+#mapa button{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:42px;height:42px;border-radius:50%;border:2px solid #2a2823;background:#ece7d8;color:#2a2823;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -150,6 +157,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
   <div class="pair" id="pair"><div class="tk" id="tk"></div><div id="cosas"></div></div>
   <p id="dtx"></p>
   <a class="btn" id="dlink" target="_blank" rel="noopener"></a>
+  <button class="btn on" id="mbtn" style="display:none">Abrir el mapa</button>
   <button class="btn" id="dback">← volver</button>
 </div>
 
@@ -391,6 +399,11 @@ function buildBono(n,d,tk){clearInterval(window.bonoIv); // bono: ticket con bot
     tick();window.bonoIv=setInterval(tick,1000);
   }
 }
+function openMap(url){
+  SFX.open();const o=document.createElement("div");o.id="mapa";
+  o.innerHTML='<iframe src="'+url+'" title="Mapa"></iframe><button aria-label="Cerrar el mapa">✕</button>';
+  o.querySelector("button").onclick=()=>{SFX.back();o.remove()};document.body.appendChild(o);
+}
 function dayCard(n){ // tarjeta del día: ramo/foto, regalos "cuando…" o bono, y tu texto
   const d=DIAS[n];duck(.32);
   $("dtag").textContent=d.tag||"DÍA "+n;
@@ -407,6 +420,7 @@ function dayCard(n){ // tarjeta del día: ramo/foto, regalos "cuando…" o bono,
     if(d.pix){im.style.display="none";cv.style.display="block";drawPix(cv,d.pix,d.pal)}
     else{cv.style.display="none";im.style.display="block";im.src=d.foto;im.style.aspectRatio=d.ar||"4/3"}
   }
+  const mb=$("mbtn");mb.style.display=d.mapa?"":"none";mb.onclick=()=>openMap(d.mapa);
   const tx=d.texto||"",cov=$("dcov");cov.style.display="none";
   if(d.reveal&&!d.pix&&!d.items&&!d.bono){ // regalo tapado con mosaico: se destapa al terminar el texto
     const cw=12,ch=Math.max(8,Math.round(12*(+d.ar.split("/")[1])/(+d.ar.split("/")[0]))),P=["#e9dcc6","#f3c1d3","#bfe0c8","#8a6a58","#b9a6e0"];
@@ -516,5 +530,6 @@ si.onclick=()=>{
 
 addEventListener("resize",build);build();requestAnimationFrame(frame);
 </script>
-</body>
+<script>/* tocar la foto de un regalo la abre en grande */
+document.addEventListener("click",function(e){var i=e.target.closest&&e.target.closest(".co img");if(!i)return;var o=document.createElement("div");o.id="mapa";o.innerHTML='<img alt="" style="width:100%;height:100%;object-fit:contain"><button aria-label="Cerrar">\u2715</button>';o.querySelector("img").src=i.src;o.querySelector("button").onclick=function(){o.remove()};document.body.appendChild(o)});</script></body>
 </html>
