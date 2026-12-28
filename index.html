@@ -559,3 +559,52 @@ document.addEventListener("click",function(e){var i=e.target.closest&&e.target.c
 })();</script>
 </body>
 </html>
+<!--pulido--><style>
+#dback,#back{text-transform:uppercase}
+#vd{gap:14px;padding-top:calc(60px + env(safe-area-inset-top));padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+/* todas las fotos en el mismo marco */
+#vd .pol{width:min(80vw,320px,40vh);flex:none}
+#vd .pol img,#vd .pol #dpix{width:100%;height:auto;aspect-ratio:4/5!important;object-fit:contain;background:#f3ecff}
+/* objetos: mismo tamaño */
+.pair:not(.two) #cosas{width:100%;align-items:flex-start}
+.pair:not(.two) .co{width:min(40vw,150px)}
+.pair:not(.two) .co:only-child{width:min(66vw,250px)}
+.co .im{aspect-ratio:1;object-fit:contain}
+.co span{font-size:13px}
+#dnum{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));width:50px;height:45px}
+#dnum svg{width:100%;height:100%;fill:#27e6ff;shape-rendering:crispEdges;filter:drop-shadow(0 0 8px #27e6ff99)}
+#dnum b{position:absolute;left:0;right:0;top:9px;text-align:center;font:800 17px system-ui,sans-serif;color:#120a2e}
+.arr{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:1px solid #7be9ff88;background:#0e1b3acc;color:#eaf6ff;font-size:24px;line-height:1;cursor:pointer}
+#dprev{left:16px}#dnext{right:16px}
+#cosas:empty{display:none}
+/* un regalo solo: mismo marco que las fotos */
+.pair:not(.two) .co:only-child{width:min(80vw,320px,40vh)}
+.pair:not(.two) .co:only-child .im,.pair:not(.two) .co:only-child .bx{aspect-ratio:4/5;border:8px solid #f3ecff;border-radius:4px;background:#f3ecff;box-shadow:0 0 30px #b9a6e055,0 10px 30px #0008}
+.co .bx svg{width:46%}
+.pair:not(.two) .co:only-child .bx{background:#2a1752}
+#mprev{width:min(80vw,320px,40vh);aspect-ratio:4/5}
+#vd>*{flex-shrink:0}
+</style>
+<script>/* número del día y flechas para pasar de un regalo a otro */
+(function(){
+  var vd=document.getElementById("vd"),base=dayCard,cur=0,timers=[];
+  vd.insertAdjacentHTML("beforeend",'<div id="dnum" aria-hidden="true"><svg viewBox="0 0 9 8"><use href="#soul"/></svg><b></b></div><button class="arr" id="dprev" aria-label="Regalo anterior">\u2039</button><button class="arr" id="dnext" aria-label="Regalo siguiente">\u203a</button>');
+  var prev=document.getElementById("dprev"),next=document.getElementById("dnext");
+  function ok(n){return n>=1&&n<=24&&isOpen(n)&&!!DIAS[n]}
+  function stop(){timers.forEach(clearTimeout);timers=[];clearTimeout(capT);clearInterval(window.bonoIv)}
+  dayCard=function(n){
+    stop();cur=n;
+    var st=window.setTimeout;window.setTimeout=function(f,t){var id=st.call(window,f,t);timers.push(id);return id};
+    try{base(n)}finally{window.setTimeout=st}
+    document.querySelector("#dnum b").textContent=n;
+    prev.style.visibility=ok(n-1)?"":"hidden";next.style.visibility=ok(n+1)?"":"hidden";
+  };
+  function move(d){
+    var m=cur+d;if(!ok(m))return;SFX.tick();
+    if(curBtn)curBtn.style.visibility="";curBtn=grid.children[m-1];curBtn.style.visibility="hidden";
+    dayCard(m);
+    vd.animate([{transform:"translateX("+d*40+"px)",opacity:.2},{transform:"none",opacity:1}],{duration:260,easing:"ease-out"});
+  }
+  prev.onclick=function(){move(-1)};next.onclick=function(){move(1)};
+  document.getElementById("dback").addEventListener("click",stop);
+})();</script>
