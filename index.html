@@ -531,5 +531,31 @@ si.onclick=()=>{
 addEventListener("resize",build);build();requestAnimationFrame(frame);
 </script>
 <script>/* tocar la foto de un regalo la abre en grande */
-document.addEventListener("click",function(e){var i=e.target.closest&&e.target.closest(".co img");if(!i)return;var o=document.createElement("div");o.id="mapa";o.innerHTML='<img alt="" style="width:100%;height:100%;object-fit:contain"><button aria-label="Cerrar">\u2715</button>';o.querySelector("img").src=i.src;o.querySelector("button").onclick=function(){o.remove()};document.body.appendChild(o)});</script></body>
+document.addEventListener("click",function(e){var i=e.target.closest&&e.target.closest(".co img");if(!i)return;var o=document.createElement("div");o.id="mapa";o.innerHTML='<img alt="" style="width:100%;height:100%;object-fit:contain"><button aria-label="Cerrar">\u2715</button>';o.querySelector("img").src=i.src;o.querySelector("button").onclick=function(){o.remove()};document.body.appendChild(o)});</script><style>
+#mprev{display:none;position:relative;width:min(86vw,360px,52vh);aspect-ratio:3/4;padding:0;border:6px solid #f3ecff;border-radius:10px;overflow:hidden;background:#ece7d8;box-shadow:0 0 30px #b9a6e055,0 12px 34px #0009;cursor:pointer;animation:fl2 3.4s ease-in-out infinite}
+#mprev iframe{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);border:0;filter:blur(3.5px);pointer-events:none}
+#mprev span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 30px;border:2px solid #2a2823;border-radius:999px;background:#ece7d8ee;color:#2a2823;font:bold 17px 'Courier New',monospace;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;box-shadow:0 4px 18px #0006}
+</style>
+<script>/* día del mapa: vista previa borrosa y apertura con transición */
+(function(){
+  var base=dayCard,card=document.createElement("button");card.id="mprev";card.setAttribute("aria-label","Abrir el mapa");
+  var pol=document.getElementById("pol");pol.parentNode.insertBefore(card,pol);
+  dayCard=function(n){
+    base(n);var d=DIAS[n];
+    if(!d.mapa){card.style.display="none";card.innerHTML="";return}
+    pol.style.display="none";document.getElementById("mbtn").style.display="none";
+    card.innerHTML='<iframe src="'+d.mapa+'" tabindex="-1" title=""></iframe><span>abrir</span>';card.style.display="block";
+    card.onclick=function(){openFrom(d.mapa,card)};
+  };
+  function openFrom(url,el){
+    if(document.getElementById("mapa"))return;openMap(url);
+    var o=document.getElementById("mapa"),r=el.getBoundingClientRect();
+    var from={clipPath:"inset("+r.top+"px "+(innerWidth-r.right)+"px "+(innerHeight-r.bottom)+"px "+r.left+"px round 12px)",opacity:.4};
+    var to={clipPath:"inset(0px 0px 0px 0px round 0px)",opacity:1};
+    o.animate([from,to],{duration:650,easing:"cubic-bezier(.3,.8,.2,1)"});
+    var x=o.querySelector("button");
+    x.onclick=function(){SFX.back();o.animate([to,from],{duration:420,easing:"ease-in",fill:"forwards"}).onfinish=function(){o.remove()}};
+  }
+})();</script>
+</body>
 </html>
