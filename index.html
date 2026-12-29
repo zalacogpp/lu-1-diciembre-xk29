@@ -683,3 +683,46 @@ document.addEventListener("click",function(e){var i=e.target.closest&&e.target.c
     fr.addEventListener("load",function(){if(mudo)try{fr.contentWindow.HTMLMediaElement.prototype.play=function(){return Promise.resolve()}}catch(e){}});
   };
 })();</script>
+<!--pulido4--><style>
+#vd .pair:not(.two) .co span{display:none}
+#vd .pair:not(.two) .co .duda{display:block}
+/* fondo de las casillas con interrogación: papel de regalo */
+.pair:not(.two) .co:only-child .bx.sorpresa{background:radial-gradient(circle at 50% 45%,#ffffff2e 0 22%,transparent 55%),radial-gradient(#ffffffb0 1.3px,transparent 2px) 0 0/34px 34px,radial-gradient(#ffd76a99 1.6px,transparent 2.4px) 17px 17px/34px 34px,repeating-linear-gradient(45deg,#8e1f3a 0 22px,#a62a47 22px 44px);box-shadow:inset 0 0 40px #0008,0 0 30px #ff8fa355}
+.bx.sorpresa .duda{text-shadow:0 4px 0 #4a0d1f,0 0 24px #fff8}
+/* Navidad en el calendario */
+#v0{background:radial-gradient(ellipse at 50% 0,#14503f66,transparent 55%),radial-gradient(ellipse at 0 100%,#1d6b4555,transparent 50%),radial-gradient(ellipse at 100% 100%,#8e1f3a55,transparent 50%)}
+#navi{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#navi svg{position:absolute;display:block}
+#luces{left:0;top:0;width:100%;height:58px}
+#luces circle{animation:luz 1.8s ease-in-out infinite}
+@keyframes luz{50%{opacity:.35}}
+.pino{bottom:-44px;width:28vw;max-width:150px;opacity:.85}
+#vd .pair:not(.two) .co{animation-delay:0s!important}
+.bola{position:absolute;top:-40px;border-radius:50%;animation:caer linear infinite}
+.bola:before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:5px;margin-left:-3px;background:#e8c86a;border-radius:1px}
+@keyframes caer{to{transform:translateY(115vh) rotate(220deg)}}
+#v0 .ttl{text-shadow:0 0 14px #ffd76a99}
+</style>
+<script>/* luces, pinos y bolas en el calendario; interrogación también en Coraline */
+(function(){
+  var base=dayCard;dayCard=function(n){
+    base(n);
+    if(n===14||n===17||n===21){var bx=document.querySelector("#cosas .bx");if(bx){bx.classList.add("sorpresa");bx.innerHTML='<span class="duda">?</span>'}}
+  };
+  var COL=["#ff4d6d","#ffd76a","#4ade80","#27e6ff","#b9a6e0"],v=document.getElementById("v0"),box=document.createElement("div");box.id="navi";box.setAttribute("aria-hidden","true");
+  var luces='<svg id="luces" viewBox="0 0 390 58" preserveAspectRatio="none"><path d="M0 8Q49 36 98 10T196 10T294 10T390 8" fill="none" stroke="#2f7d55" stroke-width="3"/></svg>';
+  box.innerHTML=luces;
+  var svg=box.firstChild,ns="http://www.w3.org/2000/svg";
+  [[20,17],[48,23],[76,18],[120,18],[147,23],[174,18],[218,18],[245,23],[272,18],[316,18],[343,23],[370,17]].forEach(function(p,i){
+    var c=document.createElementNS(ns,"circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]+5);c.setAttribute("r",5);
+    c.setAttribute("fill",COL[i%COL.length]);c.style.filter="drop-shadow(0 0 6px "+COL[i%COL.length]+")";c.style.animationDelay=-(i%5)*.36+"s";svg.appendChild(c);
+  });
+  var pino='<path d="M50 4L68 34H58L78 64H64L90 100H10L36 64H22L42 34H32Z" fill="#1f6b47"/><path d="M44 100h12v14H44z" fill="#6b4a32"/><path d="M50 0l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ffd76a"/><circle cx="44" cy="48" r="3.5" fill="#ff4d6d"/><circle cx="58" cy="78" r="3.5" fill="#ffd76a"/><circle cx="35" cy="85" r="3.5" fill="#27e6ff"/>';
+  box.insertAdjacentHTML("beforeend",'<svg class="pino" style="left:-7vw" viewBox="0 0 100 114">'+pino+'</svg><svg class="pino" style="right:-7vw" viewBox="0 0 100 114">'+pino+'</svg>');
+  for(var i=0;i<14;i++){
+    var b=document.createElement("span"),s=9+(i*7)%10,c=COL[i%COL.length];b.className="bola";
+    b.style.cssText="left:"+((i*37+5)%96)+"%;width:"+s+"px;height:"+s+"px;background:radial-gradient(circle at 35% 30%,#fff9,"+c+" 45%,#0006);animation-duration:"+(9+(i*5)%9)+"s;animation-delay:-"+((i*13)%17)+"s;opacity:.75";
+    box.appendChild(b);
+  }
+  v.appendChild(box);
+})();</script>

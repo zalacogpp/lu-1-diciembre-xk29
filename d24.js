@@ -1,1 +1,1 @@
-(window.DIAS=window.DIAS||{})[24]={"tag":"DÍA 24","texto":"(el ramo de la foto es orientativo)","cosas":[{"n":"Cómic de Nightwing","img":"dia24_nightwing.jpg"},{"n":"Ramo de flores","img":"dia01.jpg"}]};
+(window.DIAS=window.DIAS||{})[24]={"tag":"DÍA 24","texto":"(El ramo de la foto es orientativo)","cosas":[{"n":"Cómic de Nightwing","img":"dia24_nightwing.jpg"},{"n":"Ramo de flores","img":"dia01.jpg"}],"titulo":"Cómic de Nightwing + ramo de flores"};
